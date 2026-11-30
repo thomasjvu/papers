@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.3](https://github.com/thomasjvu/papers/compare/v0.3.2...v0.3.3) (2026-11-30)
+
+
+### Performance Improvements
+
+* lazy-load HomePage and small route pages ([d758cc9](https://github.com/thomasjvu/papers/commit/d758cc9d6c79897d88b10147be2dadcb2784932c))
+
 ## [0.3.2](https://github.com/thomasjvu/papers/compare/v0.3.1...v0.3.2) (2026-11-26)
 
 

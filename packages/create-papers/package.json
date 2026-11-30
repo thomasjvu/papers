@@ -1,6 +1,6 @@
 {
   "name": "create-papers",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Create a reproducible static documentation site with papers.",
   "license": "MIT",
   "type": "module",
