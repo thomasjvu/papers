@@ -2,9 +2,9 @@ import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider } from './providers/ThemeProvider';
 import { CommandPaletteProvider } from './providers/CommandPaletteProvider';
-import HomePage from './pages/HomePage';
-import HostedAssetRedirectPage from './pages/HostedAssetRedirectPage';
-import NotFoundPage from './pages/NotFoundPage';
+const HomePage = lazy(() => import('./pages/HomePage'));
+const HostedAssetRedirectPage = lazy(() => import('./pages/HostedAssetRedirectPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 import { designBookConfig, homepageConfig, openapiConfig } from '../shared/documentation-config.js';
 import { contentCollections, getCollectionRoutePrefix } from '../shared/content-collections.js';
 import { DEFAULT_DOCUMENT_PATH } from './lib/navigation';
@@ -48,7 +48,14 @@ export default function App({
       <CommandPaletteProvider>
         <Routes>
           {homepageConfig.enabled ? (
-            <Route path="/" element={<HomePage />} />
+            <Route
+              path="/"
+              element={
+                <Suspense fallback={<RouteLoadingState />}>
+                  <HomePage />
+                </Suspense>
+              }
+            />
           ) : (
             <Route
               path="/"
@@ -118,10 +125,21 @@ export default function App({
             <Route
               key={`hosted-asset-${docPath}`}
               path={from}
-              element={<HostedAssetRedirectPage docPath={docPath} />}
+              element={
+                <Suspense fallback={<RouteLoadingState />}>
+                  <HostedAssetRedirectPage docPath={docPath} />
+                </Suspense>
+              }
             />
           ))}
-          <Route path="*" element={<NotFoundPage />} />
+          <Route
+            path="*"
+            element={
+              <Suspense fallback={<RouteLoadingState />}>
+                <NotFoundPage />
+              </Suspense>
+            }
+          />
         </Routes>
       </CommandPaletteProvider>
     </ThemeProvider>
