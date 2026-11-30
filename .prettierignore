@@ -53,3 +53,6 @@ pnpm-lock.yaml
 # Quality reports
 reports/
 .stryker-tmp/
+
+# Generated release notes
+CHANGELOG.md
